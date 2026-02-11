@@ -5,9 +5,13 @@ const Book = require('../models/Book');
 // @access  Public
 const getBooks = async (req, res) => {
     try {
-        console.log('[DEBUG] getBooks called');
+        console.log('[DEBUG] getBooks called at:', new Date().toISOString());
+        console.log('[DEBUG] req.query:', JSON.stringify(req.query));
+        
         const pageSize = Number(req.query.pageSize) || 12;
         const page = Number(req.query.page) || 1;
+        console.log(`[DEBUG] pageSize=${pageSize}, page=${page}`);
+        
         const keyword = req.query.keyword
             ? {
                 title: {
@@ -16,18 +20,35 @@ const getBooks = async (req, res) => {
                 },
             }
             : {};
+        console.log('[DEBUG] keyword filter:', JSON.stringify(keyword));
+        
         const category = req.query.category ? { category: req.query.category } : {};
+        console.log('[DEBUG] category filter:', JSON.stringify(category));
 
-        console.log(`[DEBUG] Querying Books with: ${JSON.stringify({ ...keyword, ...category })}`);
-        const count = await Book.countDocuments({ ...keyword, ...category });
-        const books = await Book.find({ ...keyword, ...category })
+        const query = { ...keyword, ...category };
+        console.log('[DEBUG] Final query object:', JSON.stringify(query));
+        
+        console.log('[DEBUG] Executing countDocuments...');
+        const count = await Book.countDocuments(query);
+        console.log(`[DEBUG] countDocuments result: ${count}`);
+        
+        console.log('[DEBUG] Executing find with limit and skip...');
+        const books = await Book.find(query)
             .limit(pageSize)
-            .skip(pageSize * (page - 1));
-
+            .skip(pageSize * (page - 1))
+            .lean();
+        
         console.log(`[DEBUG] Found ${books.length} books`);
-        res.json({ books, page, pages: Math.ceil(count / pageSize), count });
+        if (books.length > 0) {
+            console.log('[DEBUG] First book:', JSON.stringify(books[0]));
+        }
+        
+        const pages = Math.ceil(count / pageSize);
+        console.log(`[DEBUG] Returning response: books.length=${books.length}, page=${page}, pages=${pages}, count=${count}`);
+        res.json({ books, page, pages, count });
     } catch (error) {
-        console.error('[CRITICAL ERROR] getBooks failed:', error);
+        console.error('[CRITICAL ERROR] getBooks failed:', error.message);
+        console.error('[CRITICAL ERROR] Stack:', error.stack);
         res.status(500).json({ message: error.message });
     }
 };
