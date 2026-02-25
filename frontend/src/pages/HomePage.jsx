@@ -20,17 +20,28 @@ const HomePage = () => {
         const fetchBooks = async () => {
             try {
                 setLoading(true);
+                setError(null);
                 const params = new URLSearchParams();
                 if (keyword) params.append('keyword', keyword);
                 if (category) params.append('category', category);
                 params.append('page', page);
 
+                console.log('[HomePage] Fetching books with params:', params.toString());
                 const { data } = await api.get(`/books?${params.toString()}`);
+                console.log('[HomePage] Books fetched successfully:', data);
                 setBooks(data.books);
                 setPages(data.pages);
                 setLoading(false);
             } catch (err) {
-                setError(err.response?.data?.message || 'Failed to fetch books');
+                console.error('[HomePage] Error fetching books:', err);
+                console.error('[HomePage] Error details:', {
+                    message: err.message,
+                    status: err.response?.status,
+                    statusText: err.response?.statusText,
+                    data: err.response?.data,
+                    config: err.config
+                });
+                setError(err.response?.data?.message || err.message || 'Failed to fetch books');
                 setLoading(false);
             }
         };
