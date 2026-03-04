@@ -1,178 +1,221 @@
+/* ──────────────────────────────────────────
+   HomePage — Midnight Books Design
+   ────────────────────────────────────────── */
+
 .home-page {
     min-height: 100vh;
+    background: var(--bg-primary);
 }
 
-/* Hero Section */
-.hero-section {
-    background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9)),
-        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600') center/cover;
-    padding: clamp(3rem, 8vw, 6rem) var(--spacing-xl);
+/* ── Collection Intro ──────────────────── */
+.collection-intro {
+    padding: clamp(5rem, 12vh, 9rem) clamp(1.5rem, 8vw, 6rem);
+    background: var(--bg-primary);
     text-align: center;
-    background-attachment: fixed;
 }
 
-.hero-content {
-    max-width: 800px;
+.collection-intro__inner {
+    max-width: 760px;
     margin: 0 auto;
 }
 
-.hero-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-md);
-    line-height: 1.2;
+.collection-intro__label {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(207, 177, 96, 0.25);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
 }
 
-.hero-title .highlight {
+.collection-intro__heading {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.gradient-text {
     background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-.hero-subtitle {
-    color: var(--text-secondary);
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
-    margin-bottom: var(--spacing-xl);
+/* ── Search Section ────────────────────── */
+.search-section {
+    padding: 0 clamp(1.5rem, 8vw, 6rem) clamp(3rem, 6vh, 5rem);
+    background: var(--bg-primary);
+}
+
+.search-section__inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
 .search-form {
     display: flex;
-    gap: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
+    gap: 0.75rem;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
 }
 
 .search-input {
-    flex: 1;
-    padding: 1rem 1.5rem;
-    border: none;
-    border-radius: 50px;
-    font-size: 1rem;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    width: 100%;
+    padding: 0.95rem 1.25rem 0.95rem 3rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .search-input::placeholder {
-    color: #95a5a6;
+    color: rgba(255, 255, 255, 0.25);
 }
 
 .search-input:focus {
     outline: none;
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
+    border-color: rgba(207, 177, 96, 0.5);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 3px rgba(207, 177, 96, 0.12);
 }
 
 .search-btn {
-    padding: 1rem 2rem;
-    background: linear-gradient(135deg, #f39c12, #e74c3c);
+    padding: 0.95rem 2rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     border: none;
-    border-radius: 50px;
-    color: white;
+    border-radius: 12px;
+    color: #1a1a1a;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
+    font-size: 0.95rem;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(207, 177, 96, 0.35);
 }
 
-/* Categories Section */
-.categories-section {
-    padding: var(--spacing-3xl) var(--spacing-xl);
-    background: var(--bg-primary);
-}
-
-.section-title {
-    text-align: center;
-    color: var(--text-primary);
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    margin-bottom: var(--spacing-xl);
-}
-
-.categories-grid {
+/* Category Pills */
+.category-pills {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    gap: 0.6rem;
 }
 
-.category-btn {
-    padding: 0.75rem 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
+.category-pill {
+    padding: 0.5rem 1.2rem;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 25px;
-    color: #bdc3c7;
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.category-btn:hover {
-    background: rgba(243, 156, 18, 0.2);
-    border-color: #f39c12;
-    color: #f39c12;
+.category-pill:hover {
+    background: rgba(207, 177, 96, 0.12);
+    border-color: rgba(207, 177, 96, 0.4);
+    color: var(--color-primary);
 }
 
-.category-btn.active {
-    background: linear-gradient(135deg, #f39c12, #e74c3c);
+.category-pill.active {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     border-color: transparent;
-    color: white;
+    color: #1a1a1a;
 }
 
-/* Books Section */
+/* ── Books Section ─────────────────────── */
 .books-section {
-    padding: var(--spacing-3xl) var(--spacing-xl);
+    padding: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 6vw, 5rem) clamp(4rem, 8vh, 7rem);
     background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
 }
 
-.books-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2rem;
+.books-section__inner {
     max-width: 1400px;
     margin: 0 auto;
 }
 
-/* Loading & Error States */
-.loading-spinner {
+.books-section__heading {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.015em;
+}
+
+.books-count {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.75rem;
+}
+
+/* States */
+.loading-state,
+.error-state,
+.empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 4rem;
-    color: #ecf0f1;
+    padding: 5rem 2rem;
+    gap: 1.5rem;
+    color: var(--text-muted);
+    font-size: 1rem;
 }
 
-.spinner {
-    width: 50px;
-    height: 50px;
-    border: 4px solid rgba(255, 255, 255, 0.1);
-    border-left-color: #f39c12;
+.loading-state__spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(255, 255, 255, 0.08);
+    border-left-color: var(--color-primary);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    animation: spinGrid 0.9s linear infinite;
 }
 
-@keyframes spin {
+@keyframes spinGrid {
     to {
         transform: rotate(360deg);
     }
 }
 
-.error-message,
-.no-books {
-    text-align: center;
-    padding: 3rem;
-    color: #e74c3c;
-    font-size: 1.2rem;
-}
-
-.no-books {
-    color: #95a5a6;
+.error-state {
+    color: var(--color-danger);
 }
 
 /* Pagination */
@@ -180,76 +223,82 @@
     display: flex;
     justify-content: center;
     gap: 0.5rem;
-    margin-top: 3rem;
+    margin-top: 3.5rem;
 }
 
 .page-btn {
     width: 40px;
     height: 40px;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #ecf0f1;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .page-btn:hover {
-    background: rgba(243, 156, 18, 0.3);
+    background: rgba(207, 177, 96, 0.15);
+    border-color: rgba(207, 177, 96, 0.4);
+    color: var(--color-primary);
 }
 
 .page-btn.active {
-    background: linear-gradient(135deg, #f39c12, #e74c3c);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-color: transparent;
+    color: #1a1a1a;
 }
 
-/* Tablet Breakpoint */
-@media (max-width: 1024px) {
-    .books-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: var(--spacing-lg);
-    }
-
-    .categories-grid {
-        gap: var(--spacing-sm);
-    }
-
-    .category-btn {
-        padding: var(--spacing-sm) var(--spacing-md);
-        font-size: 0.9rem;
-    }
+/* ── Marquee Brand Strip ───────────────── */
+.brand-strip {
+    overflow: hidden;
+    background: var(--bg-tertiary);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 1.25rem 0;
 }
 
-/* Mobile Breakpoint */
+.brand-strip__track {
+    display: flex;
+    gap: 2rem;
+    white-space: nowrap;
+    width: max-content;
+}
+
+.brand-strip__word {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.brand-strip__dot {
+    color: rgba(207, 177, 96, 0.4);
+    font-size: 0.8rem;
+}
+
+/* ── Responsive ────────────────────────── */
 @media (max-width: 768px) {
-    .hero-section {
-        padding: var(--spacing-3xl) var(--spacing-md);
-        background-attachment: scroll;
-    }
-
     .search-form {
         flex-direction: column;
-        gap: var(--spacing-md);
     }
 
     .search-btn {
         width: 100%;
     }
 
-    .categories-section,
-    .books-section {
-        padding: var(--spacing-xl) var(--spacing-md);
-    }
-
     .books-grid {
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: var(--spacing-md);
+        gap: 1.25rem;
     }
+}
 
-    .categories-grid {
-        justify-content: center;
-    }
-
-    .pagination {
-        flex-wrap: wrap;
+@media (max-width: 480px) {
+    .books-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
     }
 }

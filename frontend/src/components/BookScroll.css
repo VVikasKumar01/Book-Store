@@ -1,0 +1,205 @@
+/* ──────────────────────────────────────────
+   BookScroll — Scrollytelling Hero Styles
+   ────────────────────────────────────────── */
+
+/* Scroll container: 400vh gives 4× viewport scrolling */
+.book-scroll-container {
+  height: 400vh;
+  background: var(--bg-primary);
+}
+
+/* The sticky wrapper that holds canvas + overlays */
+.book-scroll-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Canvas fills viewport */
+.book-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.4s ease;
+
+  /* Create a smooth vignette gradient so the hard edges of the image vanish */
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 50%, transparent 100%);
+}
+
+/* ── Loader ─────────────────────────── */
+.book-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 20;
+  background: var(--bg-primary);
+}
+
+.book-loader__ring {
+  width: 80px;
+  height: 80px;
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.book-loader__text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Scene Text Overlays ─────────────── */
+.scene-overlay {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  padding: 0 clamp(1.5rem, 6vw, 5rem);
+  max-width: min(620px, 90vw);
+  will-change: transform, opacity;
+}
+
+.scene-overlay--center {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.scene-overlay--left {
+  left: clamp(1.5rem, 8vw, 8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.scene-overlay--right {
+  right: clamp(1.5rem, 8vw, 8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.scene-overlay__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.8);
+}
+
+.scene-overlay__sub {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* CTA button — pointer-events re-enabled */
+.scene-overlay__cta {
+  pointer-events: all;
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.875rem 2.25rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #1a1a1a;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 0 30px rgba(207, 177, 96, 0.25);
+}
+
+.scene-overlay__cta:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 40px rgba(207, 177, 96, 0.45);
+  color: #000;
+}
+
+/* ── Scroll Hint ─────────────────────── */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.scroll-hint span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.scroll-hint__line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* ── Mobile ──────────────────────────── */
+@media (max-width: 600px) {
+
+  .scene-overlay--left,
+  .scene-overlay--right {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .scene-overlay__title {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+}

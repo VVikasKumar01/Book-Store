@@ -48,9 +48,9 @@ const Navbar = () => {
     return (
         <nav className="navbar" role="navigation" aria-label="Main navigation">
             <div className="navbar-container">
-                <Link to="/" className="navbar-logo" onClick={closeMobileMenu} aria-label="Bookstore Home">
-                    <span className="logo-icon" aria-hidden="true">📚</span>
-                    <span className="logo-text">Bookstore</span>
+                <Link to="/" className="navbar-logo" onClick={closeMobileMenu} aria-label="Midnight Books Home">
+                    <span className="logo-icon" aria-hidden="true">🌙</span>
+                    <span className="logo-text">Midnight Books</span>
                 </Link>
 
                 {/* Hamburger Menu Button */}
@@ -66,7 +66,7 @@ const Navbar = () => {
                     <span className="hamburger-line"></span>
                 </button>
 
-                <div 
+                <div
                     id="navbar-links"
                     className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}
                 >
@@ -105,8 +105,8 @@ const Navbar = () => {
 
             {/* Mobile Menu Overlay */}
             {isMobileMenuOpen && (
-                <div 
-                    className="mobile-overlay" 
+                <div
+                    className="mobile-overlay"
                     onClick={closeMobileMenu}
                     aria-hidden="true"
                 ></div>

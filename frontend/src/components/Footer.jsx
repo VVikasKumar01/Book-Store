@@ -6,9 +6,9 @@ const Footer = () => {
         <footer className="footer" role="contentinfo">
             <div className="footer-container">
                 <div className="footer-section">
-                    <h3 className="footer-logo">📚 Bookstore</h3>
+                    <h3 className="footer-logo">🌙 Midnight Books</h3>
                     <p className="footer-tagline">
-                        Your one-stop destination for amazing books
+                        Paper. Ink. Craft. Stories That Move You.
                     </p>
                     <div className="social-links">
                         <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -46,7 +46,7 @@ const Footer = () => {
                 </div>
             </div>
             <div className="footer-bottom">
-                <p>&copy; {new Date().getFullYear()} Bookstore. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} Midnight Books. All rights reserved.</p>
             </div>
         </footer>
     );

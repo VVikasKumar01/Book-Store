@@ -25,7 +25,7 @@
 
 .add-book-btn {
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    background: linear-gradient(135deg, var(--color-success), var(--color-success-dark));
     border: none;
     border-radius: 10px;
     color: white;
@@ -91,12 +91,12 @@
 .book-form select:focus,
 .book-form textarea:focus {
     outline: none;
-    border-color: #f39c12;
+    border-color: var(--color-primary);
 }
 
 .book-form .submit-btn {
     padding: 1rem;
-    background: linear-gradient(135deg, #f39c12, #e74c3c);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     border: none;
     border-radius: 10px;
     color: white;
@@ -108,11 +108,11 @@
 
 .book-form .submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+    box-shadow: 0 8px 25px rgba(207, 177, 96, 0.4);
 }
 
 .books-table-container {
-    background: linear-gradient(145deg, #1e1e2f, #2a2a40);
+    background: var(--bg-card);
     border-radius: 16px;
     padding: 2rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -143,7 +143,7 @@
 }
 
 .books-table th {
-    color: #f39c12;
+    color: var(--color-primary);
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.85rem;
@@ -172,7 +172,7 @@
 }
 
 .edit-btn {
-    background: #3498db;
+    background: var(--color-info);
     color: white;
 }
 
@@ -181,7 +181,7 @@
 }
 
 .delete-btn {
-    background: #e74c3c;
+    background: var(--color-secondary);
     color: white;
 }
 

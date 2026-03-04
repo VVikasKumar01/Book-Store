@@ -11,7 +11,7 @@
 
 .back-link {
     display: inline-block;
-    color: #f39c12;
+    color: var(--color-primary);
     text-decoration: none;
     margin-bottom: 2rem;
     font-weight: 500;
@@ -19,7 +19,7 @@
 }
 
 .back-link:hover {
-    color: #e74c3c;
+    color: var(--color-secondary);
 }
 
 .book-details-grid {
@@ -54,8 +54,8 @@
 
 .book-category-tag {
     display: inline-block;
-    background: rgba(243, 156, 18, 0.2);
-    color: #f39c12;
+    background: rgba(207, 177, 96, 0.2);
+    color: var(--color-primary);
     padding: 0.5rem 1rem;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -92,11 +92,11 @@
 }
 
 .in-stock {
-    color: #27ae60;
+    color: var(--color-success);
 }
 
 .out-of-stock {
-    color: #e74c3c;
+    color: var(--color-secondary);
 }
 
 .book-description h3 {
@@ -114,7 +114,7 @@
     padding: 1rem 2rem;
     font-size: 1.2rem;
     font-weight: 600;
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    background: linear-gradient(135deg, var(--color-success), var(--color-info));
     color: white;
     border: none;
     border-radius: 12px;
@@ -124,7 +124,7 @@
 
 .add-to-cart-btn-large:hover:not(:disabled) {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+    box-shadow: 0 8px 25px rgba(111, 160, 168, 0.4);
 }
 
 .add-to-cart-btn-large:disabled {
@@ -139,22 +139,22 @@
 }
 
 .error-container h2 {
-    color: #e74c3c;
+    color: var(--color-secondary);
 }
 
 .back-btn {
     display: inline-block;
     margin-top: 1rem;
     padding: 0.75rem 1.5rem;
-    background: #f39c12;
+    background: var(--color-primary);
     color: white;
     text-decoration: none;
     border-radius: 8px;
 }
 /* Login to Review Prompt */
 .login-to-review {
-    background: rgba(52, 152, 219, 0.1);
-    border: 1px solid rgba(52, 152, 219, 0.3);
+    background: rgba(111, 160, 168, 0.1);
+    border: 1px solid rgba(111, 160, 168, 0.3);
     padding: 1.5rem;
     border-radius: 12px;
     text-align: center;
@@ -168,7 +168,7 @@
 }
 
 .login-to-review a {
-    color: #3498db;
+    color: var(--color-info);
     font-weight: 600;
     text-decoration: none;
 }
